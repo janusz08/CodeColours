@@ -1,0 +1,119 @@
+{
+  "name": "codecolors",
+  "displayName": "CodeColors",
+  "description": "Automatically tints each VS Code window with a unique color derived from the workspace folder.",
+  "version": "0.0.1",
+  "publisher": "codecolors",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "CodeColors",
+      "properties": {
+        "codeColors.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically color this window based on the workspace folder."
+        },
+        "codeColors.hashSource": {
+          "type": "string",
+          "enum": [
+            "path",
+            "name"
+          ],
+          "default": "path",
+          "description": "Whether to derive the color from the full folder path or just its name."
+        },
+        "codeColors.seed": {
+          "type": "string",
+          "default": "",
+          "description": "Extra string mixed into the hash to change the resulting color for this workspace."
+        },
+        "codeColors.saturation": {
+          "type": "number",
+          "default": 55,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Saturation percentage used for generated colors."
+        },
+        "codeColors.lightness": {
+          "type": "number",
+          "default": 38,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Base lightness percentage used for generated background colors."
+        },
+        "codeColors.targets": {
+          "type": "object",
+          "description": "Which UI regions to colorize.",
+          "properties": {
+            "titleBar": {
+              "type": "boolean",
+              "default": true
+            },
+            "statusBar": {
+              "type": "boolean",
+              "default": true
+            },
+            "activityBar": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "default": {
+            "titleBar": true,
+            "statusBar": true,
+            "activityBar": true
+          }
+        },
+        "codeColors.excludeFolders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Folder names or absolute paths to exclude from automatic coloring."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "codeColors.regenerate",
+        "title": "CodeColors: Regenerate Color"
+      },
+      {
+        "command": "codeColors.reset",
+        "title": "CodeColors: Reset Color"
+      },
+      {
+        "command": "codeColors.showInfo",
+        "title": "CodeColors: Show Color Info"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "npm run build -- --watch",
+    "compile": "tsc -p ./ --noEmit",
+    "pretest": "npm run compile",
+    "test": "mocha"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.19.11",
+    "mocha": "^10.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

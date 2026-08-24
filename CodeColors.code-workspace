@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "CodeColors",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "${rootName}"
+  }
+}
