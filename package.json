@@ -1,9 +1,9 @@
 {
-  "name": "codecolors",
-  "displayName": "CodeColors",
+  "name": "codecolours",
+  "displayName": "CodeColours",
   "description": "Automatically tints each VS Code window with a unique color derived from the workspace folder.",
   "version": "0.0.1",
-  "publisher": "codecolors",
+  "publisher": "codecolours",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -16,14 +16,14 @@
   "main": "./dist/extension.js",
   "contributes": {
     "configuration": {
-      "title": "CodeColors",
+      "title": "CodeColours",
       "properties": {
-        "codeColors.enable": {
+        "codeColours.enable": {
           "type": "boolean",
           "default": true,
           "description": "Automatically color this window based on the workspace folder."
         },
-        "codeColors.hashSource": {
+        "codeColours.hashSource": {
           "type": "string",
           "enum": [
             "path",
@@ -32,26 +32,26 @@
           "default": "path",
           "description": "Whether to derive the color from the full folder path or just its name."
         },
-        "codeColors.seed": {
+        "codeColours.seed": {
           "type": "string",
           "default": "",
           "description": "Extra string mixed into the hash to change the resulting color for this workspace."
         },
-        "codeColors.saturation": {
+        "codeColours.saturation": {
           "type": "number",
           "default": 55,
           "minimum": 0,
           "maximum": 100,
           "description": "Saturation percentage used for generated colors."
         },
-        "codeColors.lightness": {
+        "codeColours.lightness": {
           "type": "number",
           "default": 38,
           "minimum": 0,
           "maximum": 100,
           "description": "Base lightness percentage used for generated background colors."
         },
-        "codeColors.targets": {
+        "codeColours.targets": {
           "type": "object",
           "description": "Which UI regions to colorize.",
           "properties": {
@@ -74,7 +74,7 @@
             "activityBar": true
           }
         },
-        "codeColors.excludeFolders": {
+        "codeColours.excludeFolders": {
           "type": "array",
           "items": {
             "type": "string"
@@ -86,16 +86,16 @@
     },
     "commands": [
       {
-        "command": "codeColors.regenerate",
-        "title": "CodeColors: Regenerate Color"
+        "command": "codeColours.regenerate",
+        "title": "CodeColours: Regenerate Color"
       },
       {
-        "command": "codeColors.reset",
-        "title": "CodeColors: Reset Color"
+        "command": "codeColours.reset",
+        "title": "CodeColours: Reset Color"
       },
       {
-        "command": "codeColors.showInfo",
-        "title": "CodeColors: Show Color Info"
+        "command": "codeColours.showInfo",
+        "title": "CodeColours: Show Color Info"
       }
     ]
   },

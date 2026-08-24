@@ -46,3 +46,27 @@ npm run build     # bundle to dist/extension.js
 ```
 
 Press `F5` in VS Code to launch an Extension Development Host and try it out.
+
+## Building and installing the .vsix package
+
+Package the extension into a `.vsix` file using `vsce` (no global install needed):
+
+```bash
+npx @vscode/vsce package
+```
+
+This produces a file like `codecolors-0.0.1.vsix` in the project root.
+
+Install it into VS Code either via the command line:
+
+```bash
+code --install-extension codecolors-0.0.1.vsix
+```
+
+or from within VS Code:
+
+1. Open the **Extensions** view (`Cmd+Shift+X`).
+2. Click the `...` menu at the top of the view.
+3. Select **Install from VSIX...** and choose the generated `.vsix` file.
+
+Reload the window when prompted to activate the extension.
